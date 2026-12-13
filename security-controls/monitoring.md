@@ -9,12 +9,13 @@ The goal of monitoring is to identify outages, configuration problems, and servi
 
 # Implemented Monitoring
 
-Monitoring currently includes:
-- Internet connectivity
-- Internal service availability
-- Reverse proxy accessibility
-- Portainer availability
-- Authentik availability
+Monitoring currently includes six targets:
+- Authentik
+- Google connectivity
+- Portainer
+- Router
+- Ubuntu Server
+- Uptime Kuma
 
 Uptime Kuma was configured to perform recurring health checks and validate service responsiveness.
 
@@ -38,3 +39,7 @@ The monitoring implementation provided hands-on experience with:
 - Proxy trust settings impact monitoring reliability
 - Service validation should occur after configuration changes and updates
 - Monitoring assists with troubleshooting and operational awareness
+
+## December 2026 hardware and service monitoring
+
+SMART monitoring was enabled and an extended disk self-test completed without error. Scheduled self-tests and actionable notifications remain outstanding. Uptime Kuma was upgraded and all six monitors validated after correcting stale addresses. Reverse proxy availability is not currently monitored as an active service.

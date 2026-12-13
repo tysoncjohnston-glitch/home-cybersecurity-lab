@@ -38,3 +38,7 @@ Current implementations include:
 - Authentication and authorization are separate security concepts
 - Centralized identity management simplifies administrative security
 - Maintaining emergency local administrative access is operationally important
+
+## December 2026 validation
+
+Recovered MFA access during a device migration, enrolled and tested a new TOTP authenticator and retained the previous authenticator as backup. Corrected stale OAuth client endpoints and provider redirect URI following a network address change. Preserved local break-glass access, verified expected user and group inventory and retained the embedded outpost while removing obsolete proxy integration. Credential rotation and least privilege controls are documented separately.

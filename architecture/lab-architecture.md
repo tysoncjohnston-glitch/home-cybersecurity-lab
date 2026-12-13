@@ -7,6 +7,37 @@ This home cybersecurity lab was built to develop hands-on experience with Linux 
 The environment is hosted on Ubuntu Server and uses Docker to deploy and manage services.
 
 
+## Current architecture (December 2026)
+
+```mermaid
+flowchart TD
+  PC[Administrative client] -->|SSH| Host
+  PC -->|Web access| P
+  PC -->|Web access| A
+  subgraph Host[Ubuntu Server]
+    FW[UFW - Docker exposure review pending]
+    SMART[SMART monitoring]
+    subgraph Docker[Docker Engine]
+      P[Portainer]
+      A[Authentik server and embedded outpost]
+      W[Authentik worker]
+      DB[(PostgreSQL 18.7)]
+      K[Uptime Kuma - six monitors]
+      N[Nginx Proxy Manager - inactive]
+      S[Restricted credential files]
+      P -->|OAuth/OIDC| A
+      A --> DB
+      W --> DB
+      S --> A
+      S --> W
+      S --> DB
+      P -->|Privileged Docker socket| DockerAPI[Docker API]
+    end
+  end
+```
+
+Redis is retired. Authentik worker has no Docker socket mount. PostgreSQL has no published host port. The original architecture image remains a historical reference. This is a logical diagram, not a verified network segmentation or firewall policy.
+
 # Core Infrastructure
 
 ## Host System
@@ -15,6 +46,8 @@ The environment is hosted on Ubuntu Server and uses Docker to deploy and manage 
 - SSH enabled for remote administration
 - UFW firewall enabled
 - Docker installed for containerized application management
+- SMART monitoring enabled; extended drive self-test passed
+- Network management and Docker firewall remediation pending
 
 
 # Containerized Services
@@ -42,7 +75,7 @@ Purpose:
 Monitoring Examples:
 - Internet connectivity
 - Internal services
-- Reverse proxy availability
+- Authentik, Portainer, Ubuntu Server, router and Uptime Kuma itself
 
 
 ## Authentik
@@ -65,9 +98,9 @@ Purpose:
 - Internal service routing
 - Simplified access to internal applications
 
-Example Usage:
-- Reverse proxying Uptime Kuma
-- Supporting centralized authentication architecture
+Historical usage:
+- Reverse proxying Uptime Kuma to explore centralized authentication.
+- Now inactive; image and persistent volumes retained.
 
 
 # Security Concepts Practiced

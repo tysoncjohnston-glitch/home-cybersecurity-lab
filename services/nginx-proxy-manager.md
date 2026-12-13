@@ -2,21 +2,16 @@
 
 ## Purpose
 
-Nginx Proxy Manager is used to provide reverse proxy functionality and simplified access to internal services within the lab environment.
+Nginx Proxy Manager was deployed to provide reverse proxy functionality and simplified access to internal services within the lab environment.
 
 It enables centralized routing of requests to internal applications while supporting future authentication and security integrations.
 
 
-# Current Usage
+# Historical Usage and Current Status
 
-Current implementations include:
-- Reverse proxy configuration for internal services
-- Internal hostname routing
-- HTTP service forwarding
-- Integration preparation for centralized authentication workflows
+The original reverse proxy exercise used Uptime Kuma because it lacked the native identity integration needed at the time, unlike Portainer. Internal hostname routing and centralized authentication were explored.
 
-The platform was used during attempts to integrate centralized authentication workflows between Authentik and internal services.
-
+In December 2026, Nginx Proxy Manager was upgraded from 2.14.0 to 2.17.1. Obsolete mappings and the corresponding Authentik proxy integration were removed. The stack is inactive, with its image and data volumes retained for future learning.
 
 # Security and Infrastructure Concepts
 
