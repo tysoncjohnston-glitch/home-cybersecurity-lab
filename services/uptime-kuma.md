@@ -10,11 +10,12 @@ The platform performs automated health checks against internal services and netw
 # Monitoring Functions
 
 Current monitoring includes:
-- Internet connectivity
-- Internal service availability
-- Reverse proxy availability
-- Portainer accessibility
-- Authentik availability
+- Authentik
+- Google connectivity
+- Portainer
+- Router
+- Ubuntu Server
+- Uptime Kuma
 
 Monitoring intervals and retry behavior were configured to provide visibility into outages and service interruptions.
 
@@ -38,3 +39,7 @@ The deployment provided hands-on experience with:
 - Importance of proxy trust settings behind reverse proxies
 - Service validation after updates and reboots
 - Operational importance of monitoring and visibility
+
+## December 2026 update
+
+Upgraded 1.23.17 to 2.5.13, allowing the database migration to complete. Updated stale monitor addresses and verified all six targets. The previous reverse proxy experiment was chosen because the required native identity integration was unavailable at the time; it is no longer active.
