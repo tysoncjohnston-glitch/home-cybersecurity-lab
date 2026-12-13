@@ -139,3 +139,16 @@ Future planned improvements include:
 - Additional monitoring and logging solutions
 - Expanded documentation and architecture diagrams
 - Continued development of operational cybersecurity skills
+
+
+## December 2026 modernization lessons
+
+- Healthy containers do not guarantee OAuth availability; stale client endpoints and redirect URIs can break login.
+- Major application releases and database versions have dependency and migration constraints; use controlled transitions and verify each one.
+- A backup archive being readable is not the same as a successful restore. An isolated database restoration proved recoverability of the tested dump, but full application recovery and independent backups are still needed.
+- Moving credentials into restricted file-based mounts reduces accidental disclosure without creating an encrypted vault.
+- Removing unnecessary Docker socket access reduces privilege exposure. An inactive stack can have valuable volumes even when no container references them; targeted cleanup avoids accidental deletion.
+- Internal identities may appear in database counts but not administrative user lists; reconcile discrepancies with evidence.
+- SMART health and service monitoring provide useful operational evidence, not guarantees against future failures.
+
+See [the maintenance milestone](maintenance/2026-12-12-infrastructure-modernization.md) for measurements and remaining work.
