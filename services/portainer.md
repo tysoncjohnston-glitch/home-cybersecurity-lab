@@ -45,3 +45,7 @@ Implemented security features include:
 - User provisioning requirements during OAuth integration
 - Maintaining emergency local administrative access
 - Validating successful service integration through testing and troubleshooting
+
+## December 2026 update
+
+Upgraded CE 2.39.2 to 2.45.5 with configuration backup and database migration validation. OAuth endpoint and redirect URI corrections restored federated login after a network address change. Local administrative access retained. Portainer remains the only container with the host Docker socket mounted; this is privileged access required for its management role.
