@@ -47,12 +47,40 @@ Next: network management remediation, persistent addressing, Docker firewall ver
 - [Lessons Learned](lessons-learned.md)
 
 
-# Architecture Diagram
+# Current Architecture
 
-See the [current architecture diagram](architecture/lab-architecture.md). The original deployment diagram is retained for historical reference.
+**December 2026 baseline**
 
-![Original lab architecture](screenshots/lab-architecture.png)
+```mermaid
+flowchart TD
+  PC[Administrative client] -->|SSH| Host
+  PC -->|Web access| P
+  PC -->|Web access| A
+  subgraph Host[Ubuntu Server]
+    FW[UFW - Docker exposure review pending]
+    SMART[SMART monitoring]
+    subgraph Docker[Docker Engine]
+      P[Portainer]
+      A[Authentik server and embedded outpost]
+      W[Authentik worker]
+      DB[(PostgreSQL 18.7)]
+      K[Uptime Kuma - six monitors]
+      N[Nginx Proxy Manager - inactive]
+      S[Restricted credential files]
+      P -->|OAuth/OIDC| A
+      A --> DB
+      W --> DB
+      S --> A
+      S --> W
+      S --> DB
+      P -->|Privileged Docker socket| DockerAPI[Docker API]
+    end
+  end
+```
 
+Five active containers; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network and Docker firewall remediation remain outstanding; this is a logical architecture, not a validated network segmentation diagram.
+
+[Architecture details](architecture/lab-architecture.md)
 
 # Current Technologies
 
@@ -86,24 +114,6 @@ See the [current architecture diagram](architecture/lab-architecture.md). The or
 - Backup restoration testing and dependency retirement
 
 
-# Historical Deployment Screenshots
+# Historical Deployment Evidence
 
-## Portainer OAuth Login
-
-Demonstrates centralized authentication integration using Authentik OAuth/OIDC.
-
-![Portainer OAuth Login](screenshots/portainer-oauth-login.png)
-
-
-## Authentik MFA Prompt
-
-Demonstrates MFA enforcement during the authentication workflow.
-
-![Authentik MFA Prompt](screenshots/authentik-mfa-prompt.png)
-
-
-## Portainer Dashboard
-
-Demonstrates the operational Docker management environment and running infrastructure services.
-
-![Portainer Dashboard](screenshots/portainer-dashboard.png)
+[Original architecture and deployment screenshots](screenshots/README.md) — retained as a record of the initial build, separate from the current environment.
