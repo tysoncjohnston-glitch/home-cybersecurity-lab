@@ -11,7 +11,8 @@ The environment is hosted on Ubuntu Server and uses Docker to deploy and manage 
 
 ```mermaid
 flowchart TD
-  PC[Administrative client] -->|SSH| Host
+  R[Router - DHCP and local DNS] -.-> Host
+  PC[Administrative client] -->|SSH via hostname| Host
   PC -->|Web access| P
   PC -->|Web access| A
   subgraph Host[Ubuntu Server]
@@ -47,7 +48,12 @@ Redis is retired. Authentik worker has no Docker socket mount. PostgreSQL has no
 - UFW firewall enabled
 - Docker installed for containerized application management
 - SMART monitoring enabled; extended drive self-test passed
-- Network management and Docker firewall remediation pending
+- NetworkManager is the sole manager of physical interfaces; conflicting networkd configuration masked
+- IPv4 DHCP and automatic IPv6 retained; temporary IPv6 addresses disabled on server
+- Router-provided local DNS used for service access; stale AAAA records remain an unresolved limitation
+- Docker firewall hardening and trusted HTTPS pending
+
+See [network remediation report](../maintenance/2026-12-14-network-remediation.md).
 
 
 # Containerized Services
