@@ -49,3 +49,7 @@ Implemented security features include:
 ## December 2026 update
 
 Upgraded CE 2.39.2 to 2.45.5 with configuration backup and database migration validation. OAuth endpoint and redirect URI corrections restored federated login after a network address change. Local administrative access retained. Portainer remains the only container with the host Docker socket mounted; this is privileged access required for its management role.
+
+## Hostname migration (December 14, 2026)
+
+Migrated all five OAuth URLs to hostname-based equivalents. Tested backend network connectivity and discovery using an ephemeral diagnostic container, then validated OAuth login, logout, MFA and local administrative fallback. Obsolete IP redirect removed and login retested. Trusted HTTPS remains pending. See [network remediation report](../maintenance/2026-12-14-network-remediation.md).
