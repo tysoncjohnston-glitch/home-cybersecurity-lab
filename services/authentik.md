@@ -47,3 +47,7 @@ Authentik was integrated with Portainer to centralize authentication and enforce
 ## December 2026 modernization
 
 Upgraded from 2025.2.4 through nine sequential release transitions to 2026.11.0. Redis dependency removed; persistent data migrated; PostgreSQL moved to 18.7. Database password and application secret rotated and moved to protected file-based mounts. Worker Docker socket removed; embedded outpost retained. Portainer OAuth endpoints and redirect URI corrected following router migration. New TOTP device enrolled and tested with prior authenticator retained as backup. Final database inventory reconciled four records including the hidden anonymous identity. See [maintenance report](../maintenance/2026-12-12-infrastructure-modernization.md).
+
+## Hostname migration (December 14, 2026)
+
+Updated Base URL and Portainer application launch URL to the LAN hostname. Added a strict hostname-based redirect before retiring the old IP redirect; verified generated provider endpoints, TOTP MFA, application launch and federated login. Trusted HTTPS remains pending. See [network remediation report](../maintenance/2026-12-14-network-remediation.md).

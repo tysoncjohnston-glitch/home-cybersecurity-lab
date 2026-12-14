@@ -9,7 +9,11 @@ Completed a controlled infrastructure modernization: nine Authentik release tran
 
 [Read the maintenance report](maintenance/2026-12-12-infrastructure-modernization.md).
 
-Next: network management remediation, persistent addressing, Docker firewall verification, SMART alerting, vulnerability assessment and independent backups.
+Network management conflict resolved and hostname-based service access validated. Duplicate routes and the networkd startup timeout were eliminated; all five containers and six monitors were verified. OAuth, MFA and local administrator fallback were tested after migration.
+
+[Read the network remediation report](maintenance/2026-12-14-network-remediation.md).
+
+Next: Docker firewall hardening, trusted HTTPS, SMART alerting, vulnerability assessment and independent backups. Local DNS retains stale IPv6 records; expiry remains to be verified.
 
 # Documentation Structure
 
@@ -39,6 +43,7 @@ Next: network management remediation, persistent addressing, Docker firewall ver
 
 ## Maintenance History
 
+- [December 14, 2026 — Network Remediation and Hostname Migration](maintenance/2026-12-14-network-remediation.md)
 - [December 12, 2026 — Infrastructure Modernization](maintenance/2026-12-12-infrastructure-modernization.md)
 
 
@@ -53,7 +58,8 @@ Next: network management remediation, persistent addressing, Docker firewall ver
 
 ```mermaid
 flowchart TD
-  PC[Administrative client] -->|SSH| Host
+  R[Router - DHCP and local DNS] -.-> Host
+  PC[Administrative client] -->|SSH via hostname| Host
   PC -->|Web access| P
   PC -->|Web access| A
   subgraph Host[Ubuntu Server]
@@ -78,7 +84,7 @@ flowchart TD
   end
 ```
 
-Five active containers; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network and Docker firewall remediation remain outstanding; this is a logical architecture, not a validated network segmentation diagram.
+Five active containers; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network manager remediation is complete; Docker firewall hardening remains outstanding; this is a logical architecture, not a validated network segmentation diagram.
 
 [Architecture details](architecture/lab-architecture.md)
 
