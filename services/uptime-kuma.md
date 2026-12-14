@@ -43,3 +43,7 @@ The deployment provided hands-on experience with:
 ## December 2026 update
 
 Upgraded 1.23.17 to 2.5.13, allowing the database migration to complete. Updated stale monitor addresses and verified all six targets. The previous reverse proxy experiment was chosen because the required native identity integration was unavailable at the time; it is no longer active.
+
+## Hostname migration (December 14, 2026)
+
+Migrated Authentik, Portainer and Ubuntu Server targets from literal server IPv4 addresses to the router-provided LAN hostname. Retained the internal Docker DNS target for Uptime Kuma's self-monitor after a hostname-based check failed. Router and internet targets unchanged. All six monitors validated. See [network remediation report](../maintenance/2026-12-14-network-remediation.md).
