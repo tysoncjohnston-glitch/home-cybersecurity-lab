@@ -5,7 +5,7 @@ Hands-on cybersecurity home lab focused on Linux administration, IAM, MFA, monit
 
 ## Current project milestone — December 2026
 
-Completed a controlled infrastructure modernization: nine Authentik release transitions, PostgreSQL 16-to-18 migration, credential rotation, Docker least-privilege remediation and isolated database recovery testing. Approximately 18 GiB of root filesystem space was reclaimed. Five containers are active; the reverse proxy is retained inactive for future experiments.
+Completed a controlled infrastructure modernization: nine Authentik release transitions, PostgreSQL 16-to-18 migration, credential rotation, Docker least-privilege remediation and isolated database recovery testing. Approximately 18 GiB of root filesystem space was reclaimed. The baseline includes five running containers; the reverse proxy is retained inactive for future experiments.
 
 [Read the maintenance report](maintenance/2026-12-12-infrastructure-modernization.md).
 
@@ -13,7 +13,11 @@ Network management conflict resolved and hostname-based service access validated
 
 [Read the network remediation report](maintenance/2026-12-14-network-remediation.md).
 
-Next: Docker firewall hardening, trusted HTTPS, SMART alerting, vulnerability assessment and independent backups. Local DNS retains stale IPv6 records; expiry remains to be verified.
+A hardware availability incident interrupted the December 20 maintenance session. On December 21, controlled memory isolation and preboot diagnostic testing preceded a successful Ubuntu boot, SSH connection and startup of all five containers. Recovery is provisional; root cause and long-term stability are unresolved. The host is intended to remain powered off until the next maintenance window.
+
+[Read the hardware incident and recovery report](maintenance/2026-12-21-hardware-incident-and-recovery.md).
+
+Next: confirm host stability, obtain an independent recovery copy, apply the outstanding priority Portainer security patch and validate authentication. Docker firewall hardening, trusted HTTPS, SMART alerting and vulnerability assessment remain pending. Local DNS stale IPv6 record expiry remains to be verified.
 
 # Documentation Structure
 
@@ -43,6 +47,7 @@ Next: Docker firewall hardening, trusted HTTPS, SMART alerting, vulnerability as
 
 ## Maintenance History
 
+- [December 21, 2026 — Hardware Availability Incident and Provisional Recovery](maintenance/2026-12-21-hardware-incident-and-recovery.md)
 - [December 14, 2026 — Network Remediation and Hostname Migration](maintenance/2026-12-14-network-remediation.md)
 - [December 12, 2026 — Infrastructure Modernization](maintenance/2026-12-12-infrastructure-modernization.md)
 
@@ -54,7 +59,7 @@ Next: Docker firewall hardening, trusted HTTPS, SMART alerting, vulnerability as
 
 # Current Architecture
 
-**December 2026 baseline**
+**December 2026 logical baseline — provisionally recovered; planned offline between maintenance windows**
 
 ```mermaid
 flowchart TD
@@ -84,7 +89,7 @@ flowchart TD
   end
 ```
 
-Five active containers; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network manager remediation is complete; Docker firewall hardening remains outstanding; this is a logical architecture, not a validated network segmentation diagram.
+Five containers in the deployment baseline; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network manager remediation is complete; Docker firewall hardening remains outstanding; this is a logical architecture, not a validated network segmentation diagram.
 
 [Architecture details](architecture/lab-architecture.md)
 
@@ -114,6 +119,7 @@ Five active containers; Redis retired; Nginx Proxy Manager retained inactive. Th
 - Containerized infrastructure
 - Operational troubleshooting
 - Service validation and recovery
+- Incident triage, hardware isolation and evidence-based risk treatment
 - Administrative access control
 - Credential rotation and protected file-based secrets
 - Least privilege
