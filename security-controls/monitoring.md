@@ -43,3 +43,7 @@ The monitoring implementation provided hands-on experience with:
 ## December 2026 hardware and service monitoring
 
 SMART monitoring was enabled and an extended disk self-test completed without error. Scheduled self-tests and actionable notifications remain outstanding. Uptime Kuma was upgraded and all six monitors validated after correcting stale addresses. Reverse proxy availability is not currently monitored as an active service.
+
+## December 25, 2026 validation
+
+All six monitors were green after the controlled reboot, DHCP address change and staged application patches. The server is being left powered on for passive stability observation. Because Uptime Kuma runs on the same host it monitors, it cannot independently alert during a complete host outage. Scheduled SMART tests and alert delivery remain pending.

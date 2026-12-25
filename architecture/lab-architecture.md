@@ -53,7 +53,7 @@ Redis is retired. Authentik worker has no Docker socket mount. PostgreSQL has no
 - Router-provided local DNS used for service access; stale AAAA records remain an unresolved limitation
 - Docker firewall hardening and trusted HTTPS pending
 
-See [network remediation report](../maintenance/2026-12-14-network-remediation.md).
+See [network remediation report](../maintenance/2026-12-14-network-remediation.md). On December 25 a controlled reboot changed the IPv4 DHCP address; SSH, all six monitors and application/OAuth access continued to work via hostname without application reconfiguration. The active kernel is 7.0.0-56-generic, Portainer is 2.45.6 LTS and Authentik is 2026.11.1. See [validation report](../maintenance/2026-12-25-backup-and-security-patching.md).
 
 
 # Containerized Services
