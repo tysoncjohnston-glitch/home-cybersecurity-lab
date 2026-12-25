@@ -94,7 +94,8 @@ Five containers remained active. Authentik server, worker and Uptime Kuma report
 - Configure SMART test scheduling and notifications.
 - Deploy vulnerability scanning and document remediation.
 - Perform a full reboot and service persistence validation.
-- Establish independent protected backup storage and test full application recovery before storing family data.
-- Plan segregated storage and automated family photo backups.
+- Establish independent protected backup storage and test full application recovery for lab systems.
+
+**Scope update (December 25, 2026):** The earlier proposed family photo backup deployment and associated segregated storage planning were retired from the project backlog.
 
 This maintenance record intentionally excludes credentials, raw logs, private addresses and personal identifiers.
