@@ -54,7 +54,9 @@ Docker published IPv4 ports remained reachable despite UFW's default deny policy
 
 Next active task: inventory firewall rules and Docker backend, define LAN-only access requirements, prepare backups and rollback, implement consistent IPv4/IPv6 policy and validate after reboot. Retain internal database isolation, container communication and administrative recovery access.
 
-Other outstanding work: verify DNS record expiry, trusted HTTPS, automated SMART tests and notifications, vulnerability assessment, independent backups and storage preparation before deploying family data services.
+Other outstanding work: verify DNS record expiry, trusted HTTPS, automated SMART tests and notifications, vulnerability assessment, and independent lab backups.
+
+**Scope update (December 25, 2026):** Family device backup and associated storage preparation are no longer project tasks.
 
 ## Lessons learned
 
