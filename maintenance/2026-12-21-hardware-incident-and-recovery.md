@@ -63,7 +63,9 @@ The system journal reported an unclean or corrupted previous journal file and re
 - Validate current reachability and service health after the next boot; obtain an independent, encrypted recovery copy before making disruptive changes.
 - Prioritize the outstanding Portainer security patch identified before this incident. Recheck current stable versions and advisories, then repeat the OAuth, MFA, account/role and local administrator fallback tests after updating.
 - Resume the existing firewall exposure review and other open maintenance work only after recovery and patch validation.
-- Keep family photo backups separate from the experimental lab. Cloud hosting remains a possible future learning direction; no cloud resources have been deployed.
+- Cloud hosting remains a possible future learning direction; no cloud resources have been deployed.
+
+**Scope update (December 25, 2026):** Family device backups are outside the project scope. This does not change the requirement for independent recovery copies of lab systems.
 
 No application or operating-system upgrades were performed during this incident response.
 

@@ -19,6 +19,8 @@ A hardware availability incident interrupted the December 20 maintenance session
 
 Next: confirm host stability, obtain an independent recovery copy, apply the outstanding priority Portainer security patch and validate authentication. Docker firewall hardening, trusted HTTPS, SMART alerting and vulnerability assessment remain pending. Local DNS stale IPv6 record expiry remains to be verified.
 
+**Scope update (December 25, 2026):** Personal and family device backup services are outside the lab's scope. Independent backups and recovery testing for lab systems remain required.
+
 # Documentation Structure
 
 ## Architecture
