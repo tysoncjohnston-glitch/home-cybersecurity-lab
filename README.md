@@ -13,11 +13,15 @@ Network management conflict resolved and hostname-based service access validated
 
 [Read the network remediation report](maintenance/2026-12-14-network-remediation.md).
 
-A hardware availability incident interrupted the December 20 maintenance session. On December 21, controlled memory isolation and preboot diagnostic testing preceded a successful Ubuntu boot, SSH connection and startup of all five containers. Recovery is provisional; root cause and long-term stability are unresolved. The host is intended to remain powered off until the next maintenance window.
+A hardware availability incident interrupted the December 20 maintenance session. On December 21, controlled memory isolation and preboot diagnostic testing preceded a successful Ubuntu boot, SSH connection and startup of all five containers. Recovery is provisional; root cause and long-term stability are unresolved. The host remained powered off between maintenance windows until the December 25 session.
 
 [Read the hardware incident and recovery report](maintenance/2026-12-21-hardware-incident-and-recovery.md).
 
-Next: confirm host stability, obtain an independent recovery copy, apply the outstanding priority Portainer security patch and validate authentication. Docker firewall hardening, trusted HTTPS, SMART alerting and vulnerability assessment remain pending. Local DNS stale IPv6 record expiry remains to be verified.
+On December 25, created an AES-256 encrypted independent recovery package, verified two external copies by SHA-256 and successfully decrypted one on a separate Windows workstation. Applied the critical Portainer CE 2.45.6 LTS patch, Ubuntu security updates (kernel 7.0.0-56-generic), and Authentik 2026.11.1. Validated database migration, fresh OAuth/MFA with expected account and role, fallback login, all five containers and all six monitors. A DHCP address change during reboot was handled by hostname-based access without application reconfiguration.
+
+[Read the backup and security patching report](maintenance/2026-12-25-backup-and-security-patching.md).
+
+Next: observe host stability, assess Docker-aware firewall behavior on IPv4 and IPv6, verify stale IPv6 DNS records, schedule SMART tests/alerts and complete isolated application recovery. Monitor the packaged containerd security fix; trusted HTTPS, private remote administration and vulnerability assessment remain pending.
 
 **Scope update (December 25, 2026):** Personal and family device backup services are outside the lab's scope. Independent backups and recovery testing for lab systems remain required.
 
@@ -49,6 +53,7 @@ Next: confirm host stability, obtain an independent recovery copy, apply the out
 
 ## Maintenance History
 
+- [December 25, 2026 — Independent Backup, Security Patching and Reboot Validation](maintenance/2026-12-25-backup-and-security-patching.md)
 - [December 21, 2026 — Hardware Availability Incident and Provisional Recovery](maintenance/2026-12-21-hardware-incident-and-recovery.md)
 - [December 14, 2026 — Network Remediation and Hostname Migration](maintenance/2026-12-14-network-remediation.md)
 - [December 12, 2026 — Infrastructure Modernization](maintenance/2026-12-12-infrastructure-modernization.md)
@@ -61,7 +66,7 @@ Next: confirm host stability, obtain an independent recovery copy, apply the out
 
 # Current Architecture
 
-**December 2026 logical baseline — provisionally recovered; planned offline between maintenance windows**
+**December 25, 2026 logical baseline — provisionally recovered; passive stability observation underway**
 
 ```mermaid
 flowchart TD
@@ -125,7 +130,7 @@ Five containers in the deployment baseline; Redis retired; Nginx Proxy Manager r
 - Administrative access control
 - Credential rotation and protected file-based secrets
 - Least privilege
-- Backup restoration testing and dependency retirement
+- Independent encrypted backup verification, recovery testing and dependency retirement
 
 
 # Historical Deployment Evidence

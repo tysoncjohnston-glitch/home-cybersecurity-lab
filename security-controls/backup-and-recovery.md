@@ -10,10 +10,12 @@ A temporary PostgreSQL 18.7 container without external network access restored t
 
 Retired volumes were archived and verified before deletion. Historical images were removed, so old-image rollback may depend on registry availability.
 
+## Independent backup validation (December 25, 2026)
+
+Created an approximately 1.8 GB AES-256 encrypted, pre-patch recovery package containing a fresh logical database dump, all seven cold Docker volumes, pinned images, service configuration and restricted secrets. Verified internal archive checksums and readability. Two independent external drives received matching encrypted copies; one is removable and intended for offline storage. Successfully decrypted the entire removable-drive copy on Windows using GnuPG without writing plaintext output. Created additional verified service-specific rollback archives before redeploying Portainer and Authentik.
+
 ## Limitations and planned improvements
 
-Backups currently reside on the same physical drive as active services. They are access-restricted but include unencrypted sensitive material. The database restoration test did not exercise restoration of the entire identity application, credentials, or all authentication workflows from backup.
+Local access-restricted staging and rollback archives include sensitive unencrypted material. Define retention and secure handling, maintain independent protected post-patch recovery copies, and perform a full application recovery exercise using isolated infrastructure. The latest decryption test does not prove full end-to-end restoration, registration of credentials, or authentication/authorization workflows. Do not place irreplaceable data in this experimental environment until the recovery and security controls are validated.
 
-Before storing irreplaceable data, establish independent protected backups, retention and recovery procedures, and perform full application recovery testing.
-
-See [maintenance record](../maintenance/2026-12-12-infrastructure-modernization.md).
+See the [December 12 database restoration record](../maintenance/2026-12-12-infrastructure-modernization.md) and [December 25 backup validation record](../maintenance/2026-12-25-backup-and-security-patching.md).

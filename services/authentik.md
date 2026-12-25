@@ -51,3 +51,7 @@ Upgraded from 2025.2.4 through nine sequential release transitions to 2026.11.0.
 ## Hostname migration (December 14, 2026)
 
 Updated Base URL and Portainer application launch URL to the LAN hostname. Added a strict hostname-based redirect before retiring the old IP redirect; verified generated provider endpoints, TOTP MFA, application launch and federated login. Trusted HTTPS remains pending. See [network remediation report](../maintenance/2026-12-14-network-remediation.md).
+
+## December 25, 2026 patch
+
+Upgraded server and worker together from 2026.11.0 to 2026.11.1 after a fresh logical database dump and verified cold volume backup. Retained PostgreSQL 18.7, file-based secrets and embedded outpost. Version-history migration completed; no Django schema migrations were pending. Database inventory remained at four user records, four groups, one application and 809 migrations. Hostname-based OIDC endpoints, TOTP MFA, correct Portainer identity/role and local fallback were validated. See [maintenance record](../maintenance/2026-12-25-backup-and-security-patching.md).
