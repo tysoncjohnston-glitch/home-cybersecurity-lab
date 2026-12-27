@@ -11,18 +11,23 @@ The environment is hosted on Ubuntu Server and uses Docker to deploy and manage 
 
 ```mermaid
 flowchart TD
-  R[Router - DHCP and local DNS] -.-> Host
-  PC[Administrative client] -->|SSH via hostname| Host
-  PC -->|Web access| P
-  PC -->|Web access| A
+  R[Starlink router - DHCP and local DNS] --- SW[TP-Link TL-SG608 - unmanaged switch]
+  PC[Wired administrative client] --- SW
+  SW -->|Local host input| FW
+  SW -->|IPv4 published-port forwarding| DF
   subgraph Host[Ubuntu Server]
-    FW[UFW - Docker exposure review pending]
-    SMART[SMART monitoring]
+    FW[UFW - default deny inbound]
+    SSH[SSH - LAN IPv4 and private IPv6]
+    DF[DOCKER-USER - HOMELAB-DOCKER]
+    L[systemd firewall loader]
+    SMART[SMART health monitoring]
+    FW -->|Restricted SSH| SSH
+    L -.->|Restore custom policy| DF
     subgraph Docker[Docker Engine]
       P[Portainer]
       A[Authentik server and embedded outpost]
       W[Authentik worker]
-      DB[(PostgreSQL 18.7)]
+      DB[(PostgreSQL 18.7 - no published port)]
       K[Uptime Kuma - six monitors]
       N[Nginx Proxy Manager - inactive]
       S[Restricted credential files]
@@ -34,10 +39,13 @@ flowchart TD
       S --> DB
       P -->|Privileged Docker socket| DockerAPI[Docker API]
     end
+    DF -->|9443| P
+    DF -->|9000 and 9444| A
+    DF -->|3001| K
   end
 ```
 
-Redis is retired. Authentik worker has no Docker socket mount. PostgreSQL has no published host port. The original architecture image remains a historical reference. This is a logical diagram, not a verified network segmentation or firewall policy.
+Redis is retired. Authentik worker has no Docker socket mount. PostgreSQL has no published host port. The Starlink router supplies DHCP and local DNS; the TP-Link TL-SG608 unmanaged eight-port Ethernet switch connects the wired devices. Same-LAN traffic can traverse the switch without passing through the router's routing firewall, so host-side access controls are required. The switch does not provide a separate security zone. The [original Draw.io sequence diagram](lab-architecture.drawio) and [deployment screenshots](../screenshots/README.md) are historical references, not current architecture. This diagram shows logical paths and the implemented controls, not a complete segmentation or exposure audit.
 
 # Core Infrastructure
 
@@ -45,15 +53,17 @@ Redis is retired. Authentik worker has no Docker socket mount. PostgreSQL has no
 
 - Ubuntu Server
 - SSH enabled for remote administration
-- UFW firewall enabled
+- UFW active with default-deny inbound/routed policy and scoped local IPv4/IPv6 ULA SSH rules
+- Docker's iptables backend uses DOCKER-USER with a dedicated IPv4 HOMELAB-DOCKER policy; systemd restores it on Docker startup
 - Docker installed for containerized application management
 - SMART monitoring enabled; extended drive self-test passed
 - NetworkManager is the sole manager of physical interfaces; conflicting networkd configuration masked
 - IPv4 DHCP and automatic IPv6 retained; temporary IPv6 addresses disabled on server
 - Router-provided local DNS used for service access; stale AAAA records remain an unresolved limitation
-- Docker firewall hardening and trusted HTTPS pending
+- Docker-aware filtering and post-reboot access validation complete within the current LAN scope; off-site and startup-time enforcement remain unverified
+- Trusted HTTPS and private remote access pending
 
-See [network remediation report](../maintenance/2026-12-14-network-remediation.md). On December 25 a controlled reboot changed the IPv4 DHCP address; SSH, all six monitors and application/OAuth access continued to work via hostname without application reconfiguration. The active kernel is 7.0.0-56-generic, Portainer is 2.45.6 LTS and Authentik is 2026.11.1. See [validation report](../maintenance/2026-12-25-backup-and-security-patching.md).
+See [network remediation report](../maintenance/2026-12-14-network-remediation.md). On December 25 a controlled reboot changed the IPv4 DHCP address; SSH, all six monitors and application/OAuth access continued to work via hostname without application reconfiguration. The active kernel is 7.0.0-56-generic, Portainer is 2.45.6 LTS and Authentik is 2026.11.1. See [validation report](../maintenance/2026-12-25-backup-and-security-patching.md). The December 26 firewall assessment and validation are recorded in the [firewall report](../maintenance/2026-12-26-docker-firewall-hardening.md) and [network firewall control](../security-controls/network-firewall.md).
 
 
 # Containerized Services

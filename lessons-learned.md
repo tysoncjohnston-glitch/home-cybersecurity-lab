@@ -161,3 +161,13 @@ See [the maintenance milestone](maintenance/2026-12-12-infrastructure-modernizat
 - A real DHCP address change after reboot demonstrated the benefit of decoupling application configuration from an individual IP lease. The root cause of the earlier hardware incident is still unknown.
 
 See [maintenance record](maintenance/2026-12-25-backup-and-security-patching.md).
+
+## December 26, 2026 firewall and control-validation lessons
+
+- A default-deny host firewall did not by itself restrict Docker's IPv4 published ports. Inspect the forwarding/NAT path and the Docker firewall backend rather than assuming host-input rules govern container forwarding.
+- Define access requirements before making changes; preserve a recovery path, restrict only the intended interfaces/sources/ports and validate both allowed and denied paths.
+- A failed connection alone is insufficient to establish why it failed. A locally responding but unauthorized published-port probe, an isolated untrusted network and increasing DROP counters provided stronger evidence of actual enforcement.
+- Persistence is a separate control objective. Verify exact rule contents and order after UFW reload, daemon restart and full reboot, then repeat connectivity and authentication tests.
+- An unmanaged switch is not segmentation. LAN-scoped access, broad internal Docker traffic, untested external exposure and a potential startup enforcement gap remain limitations.
+
+See the [firewall hardening and control-evidence report](maintenance/2026-12-26-docker-firewall-hardening.md).

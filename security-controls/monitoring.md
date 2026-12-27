@@ -47,3 +47,7 @@ SMART monitoring was enabled and an extended disk self-test completed without er
 ## December 25, 2026 validation
 
 All six monitors were green after the controlled reboot, DHCP address change and staged application patches. The server is being left powered on for passive stability observation. Because Uptime Kuma runs on the same host it monitors, it cannot independently alert during a complete host outage. Scheduled SMART tests and alert delivery remain pending.
+
+## December 26, 2026 firewall validation
+
+All six monitors remained green through UFW reload. During the controlled Docker restart, Authentik and Portainer each showed one minute of downtime at the configured one-minute check interval. All six monitors and application authentication passed subsequent validation after reboot. This is evidence of observed detection and restored service availability, not proof of independent notification delivery or complete uptime. Disk self-test scheduling and alert receipt are the next hands-on task.

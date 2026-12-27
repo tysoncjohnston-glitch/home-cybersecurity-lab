@@ -16,6 +16,6 @@ Created an approximately 1.8 GB AES-256 encrypted, pre-patch recovery package co
 
 ## Limitations and planned improvements
 
-Local access-restricted staging and rollback archives include sensitive unencrypted material. Define retention and secure handling, maintain independent protected post-patch recovery copies, and perform a full application recovery exercise using isolated infrastructure. The latest decryption test does not prove full end-to-end restoration, registration of credentials, or authentication/authorization workflows. Do not place irreplaceable data in this experimental environment until the recovery and security controls are validated.
+Local access-restricted staging and rollback archives include sensitive unencrypted material. Define retention and secure handling, maintain independent protected post-patch and post-firewall-hardening recovery copies (including the custom rules, loader and systemd service), and perform a full application recovery exercise using isolated infrastructure. The latest decryption test does not prove full end-to-end restoration, registration of credentials, or authentication/authorization workflows. Do not place irreplaceable data in this experimental environment until the recovery and security controls are validated.
 
 See the [December 12 database restoration record](../maintenance/2026-12-12-infrastructure-modernization.md) and [December 25 backup validation record](../maintenance/2026-12-25-backup-and-security-patching.md).
