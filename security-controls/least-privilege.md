@@ -15,4 +15,4 @@ Portainer retains the Docker socket because managing containers is its primary f
 - A local break-glass administrator is retained independently of federated authentication.
 - Obsolete proxy integrations were removed.
 
-Network exposure and Docker firewall hardening remain outstanding. These controls reduce specific privileges; they do not constitute a full security audit.
+The December 26 firewall milestone added LAN-scoped SSH and required IPv4 published-port access, with unauthorized ports and simulated untrusted ingress denied. Policy persistence, application operation and expected account/role were verified after reboot. See [network firewall controls](network-firewall.md). Internal Docker traffic remains broadly permitted and the local subnet is not device-specific authorization; off-site exposure and continuous startup-time enforcement are not verified. These controls reduce specific privileges; they do not constitute a full security audit or complete Zero Trust architecture.

@@ -21,7 +21,11 @@ On December 25, created an AES-256 encrypted independent recovery package, verif
 
 [Read the backup and security patching report](maintenance/2026-12-25-backup-and-security-patching.md).
 
-Next: observe host stability, assess Docker-aware firewall behavior on IPv4 and IPv6, verify stale IPv6 DNS records, schedule SMART tests/alerts and complete isolated application recovery. Monitor the packaged containerd security fix; trusted HTTPS, private remote administration and vulnerability assessment remain pending.
+On December 26, implemented and validated Docker-aware network access controls. UFW now restricts SSH to the local IPv4 subnet and private IPv6 ULA subnet; a custom IPv4 policy in DOCKER-USER restricts published container ports to the approved LAN and required ports. The policy survived UFW reload, Docker restart and a full reboot. All 18 post-reboot LAN connectivity tests matched the intended policy, and a simulated untrusted network could not access any of the six tested ports. Firewall counters confirmed denied Docker traffic; all applications and authentication workflows passed validation.
+
+[Read the firewall hardening and control-evidence report](maintenance/2026-12-26-docker-firewall-hardening.md).
+
+Next: schedule SMART self-tests and verify actual alert delivery, investigate stale IPv6 DNS records, create an independent post-patch/post-hardening encrypted recovery point and complete isolated application recovery. Observe host stability and monitor the packaged containerd security fix. SSH key-based authentication, private remote administration, trusted HTTPS and vulnerability assessment remain pending; off-site exposure and uninterrupted startup enforcement have not been verified.
 
 **Scope update (December 25, 2026):** Personal and family device backup services are outside the lab's scope. Independent backups and recovery testing for lab systems remain required.
 
@@ -49,10 +53,12 @@ Next: observe host stability, assess Docker-aware firewall behavior on IPv4 and 
 - [Remote Administration](security-controls/remote-administration.md)
 - [Secrets Management](security-controls/secrets-management.md)
 - [Least Privilege](security-controls/least-privilege.md)
+- [Network Firewall](security-controls/network-firewall.md)
 - [Backup and Recovery](security-controls/backup-and-recovery.md)
 
 ## Maintenance History
 
+- [December 26, 2026 — Docker-Aware Firewall Hardening and Validation](maintenance/2026-12-26-docker-firewall-hardening.md)
 - [December 25, 2026 — Independent Backup, Security Patching and Reboot Validation](maintenance/2026-12-25-backup-and-security-patching.md)
 - [December 21, 2026 — Hardware Availability Incident and Provisional Recovery](maintenance/2026-12-21-hardware-incident-and-recovery.md)
 - [December 14, 2026 — Network Remediation and Hostname Migration](maintenance/2026-12-14-network-remediation.md)
@@ -66,22 +72,27 @@ Next: observe host stability, assess Docker-aware firewall behavior on IPv4 and 
 
 # Current Architecture
 
-**December 25, 2026 logical baseline — provisionally recovered; passive stability observation underway**
+**December 26, 2026 logical baseline — firewall hardened; passive hardware stability observation underway**
 
 ```mermaid
 flowchart TD
-  R[Router - DHCP and local DNS] -.-> Host
-  PC[Administrative client] -->|SSH via hostname| Host
-  PC -->|Web access| P
-  PC -->|Web access| A
+  R[Starlink router - DHCP and local DNS] --- SW[TP-Link TL-SG608 - unmanaged switch]
+  PC[Wired administrative client] --- SW
+  SW -->|Local host input| FW
+  SW -->|IPv4 published-port forwarding| DF
   subgraph Host[Ubuntu Server]
-    FW[UFW - Docker exposure review pending]
-    SMART[SMART monitoring]
+    FW[UFW - default deny inbound]
+    SSH[SSH - LAN IPv4 and private IPv6]
+    DF[DOCKER-USER - HOMELAB-DOCKER]
+    L[systemd firewall loader]
+    SMART[SMART health monitoring]
+    FW -->|Restricted SSH| SSH
+    L -.->|Restore custom policy| DF
     subgraph Docker[Docker Engine]
       P[Portainer]
       A[Authentik server and embedded outpost]
       W[Authentik worker]
-      DB[(PostgreSQL 18.7)]
+      DB[(PostgreSQL 18.7 - no published port)]
       K[Uptime Kuma - six monitors]
       N[Nginx Proxy Manager - inactive]
       S[Restricted credential files]
@@ -93,10 +104,13 @@ flowchart TD
       S --> DB
       P -->|Privileged Docker socket| DockerAPI[Docker API]
     end
+    DF -->|9443| P
+    DF -->|9000 and 9444| A
+    DF -->|3001| K
   end
 ```
 
-Five containers in the deployment baseline; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network manager remediation is complete; Docker firewall hardening remains outstanding; this is a logical architecture, not a validated network segmentation diagram.
+Five containers in the deployment baseline; Redis retired; Nginx Proxy Manager retained inactive. The Authentik worker has no Docker socket mount. PostgreSQL has no published host port. Network manager remediation and the scoped Docker firewall milestone are complete. The unmanaged TP-Link switch is between the Starlink router and wired devices; it does not enforce segmentation. UFW handles host input, while the IPv4 DOCKER-USER policy handles Docker-forwarded traffic. IPv6 application access is denied by UFW on the current IPv4-only Docker bridges. The diagram is logical, not a complete network segmentation or exposure audit.
 
 [Architecture details](architecture/lab-architecture.md)
 
@@ -112,6 +126,7 @@ Five containers in the deployment baseline; Redis retired; Nginx Proxy Manager r
 - SMART monitoring
 - SSH
 - UFW Firewall
+- Docker-aware iptables filtering and systemd policy restoration
 
 
 # Security Concepts Practiced
@@ -130,6 +145,7 @@ Five containers in the deployment baseline; Redis retired; Nginx Proxy Manager r
 - Administrative access control
 - Credential rotation and protected file-based secrets
 - Least privilege
+- Default-deny filtering, positive/negative control testing and persistence validation
 - Independent encrypted backup verification, recovery testing and dependency retirement
 
 
