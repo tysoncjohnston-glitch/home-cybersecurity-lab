@@ -51,3 +51,7 @@ All six monitors were green after the controlled reboot, DHCP address change and
 ## December 26, 2026 firewall validation
 
 All six monitors remained green through UFW reload. During the controlled Docker restart, Authentik and Portainer each showed one minute of downtime at the configured one-minute check interval. All six monitors and application authentication passed subsequent validation after reboot. This is evidence of observed detection and restored service availability, not proof of independent notification delivery or complete uptime. Disk self-test scheduling and alert receipt are the next hands-on task.
+
+## December 27–28 validation
+
+Scheduled disk-health testing and actionable email alerts were configured and tested. The first automatic short self-test completed successfully; the first scheduled extended test remains to be observed. Uptime Kuma test delivery and both DOWN/UP notifications passed. Existing monitoring configuration and login were recovered in an isolated application exercise, and all six production monitors were confirmed green after cleanup. See the [maintenance summary](../maintenance/2026-12-27-28-monitoring-and-recovery-validation.md). Co-hosted monitoring remains a limitation.
