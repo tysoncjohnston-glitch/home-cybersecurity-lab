@@ -47,3 +47,7 @@ Upgraded 1.23.17 to 2.5.13, allowing the database migration to complete. Updated
 ## Hostname migration (December 14, 2026)
 
 Migrated Authentik, Portainer and Ubuntu Server targets from literal server IPv4 addresses to the router-provided LAN hostname. Retained the internal Docker DNS target for Uptime Kuma's self-monitor after a hostname-based check failed. Router and internet targets unchanged. All six monitors validated. See [network remediation report](../maintenance/2026-12-14-network-remediation.md).
+
+## December 27–28 validation
+
+Email notification delivery, including controlled DOWN/UP tests, was verified. The isolated recovery exercise restored the existing login and six saved monitors. Production monitoring functionality was verified following recovery cleanup. Co-hosted monitoring remains unable to independently report a complete host outage. See the [maintenance summary](../maintenance/2026-12-27-28-monitoring-and-recovery-validation.md).
